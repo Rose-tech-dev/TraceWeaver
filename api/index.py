@@ -138,6 +138,7 @@ class handler(BaseHTTPRequestHandler):
                     _unpack(archive, root)
                     workspace = Workspace(root)
                     response = create_application(workspace)(method, urlsplit(self.path), body)
+                    response = response if isinstance(response, Response) else Response(response)
                     if method == "POST" and response.status < 400:
                         conn.execute(
                             "UPDATE traceweaver_state SET archive=%s, updated_at=now() WHERE state_key=%s",
