@@ -88,6 +88,7 @@ def _load_archive(conn) -> bytes:
 
 
 def _json_response(handler: BaseHTTPRequestHandler, response: Response) -> None:
+    response = response if isinstance(response, Response) else Response(response)
     body = response.body
     if isinstance(body, bytes):
         payload = body
