@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler
 
 import psycopg
 
-from traceweaver.web import application
+from traceweaver.web import application as create_application
 from traceweaver.localweb import Response
 from traceweaver.workspace import Workspace
 
@@ -136,7 +136,7 @@ class handler(BaseHTTPRequestHandler):
                     root = Path(directory)
                     _unpack(archive, root)
                     workspace = Workspace(root)
-                    response = application(workspace)(method, urlsplit(self.path), body)
+                    response = create_application(workspace)(method, urlsplit(self.path), body)
                     if method == "POST" and response.status < 400:
                         conn.execute(
                             "UPDATE traceweaver_state SET archive=%s, updated_at=now() WHERE state_key=%s",
