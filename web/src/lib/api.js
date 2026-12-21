@@ -1,18 +1,39 @@
 export async function api(path, options = {}) {
-  const response = await fetch(path, {
-    credentials: "same-origin",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      "X-Workspace": "TraceWeaver",
-      ...options.headers,
-    },
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
-  });
-  const value = await response.json();
-  if (!response.ok) {
+  let response;
+  try {
+    response = await fetch(path, {
+      credentials: "same-origin",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        "X-Workspace": "TraceWeaver",
+        ...options.headers,
+      },
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+  } catch {
+    throw new Error(
+      "TraceWeaver is not connected. Start Run-App.cmd, then open http://127.0.0.1:8412/.",
+    );
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  const raw = await response.text();
+  let value = null;
+  if (raw && contentType.includes("json")) {
+    try {
+      value = JSON.parse(raw);
+    } catch {
+      value = null;
+    }
+  }
+
+  if (!response.ok || value === null) {
     const error = new Error(
-      value.error || "The operation could not be completed",
+      value?.error ||
+        (response.ok
+          ? "TraceWeaver returned an unexpected response. Open http://127.0.0.1:8412/ and reload."
+          : "TraceWeaver server error (" + response.status + "). Start Run-App.cmd and reload."),
     );
     error.status = response.status;
     throw error;
