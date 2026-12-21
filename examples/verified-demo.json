@@ -1,0 +1,152 @@
+{
+  "alerts": [
+    {
+      "bytes": 1300000,
+      "evidence_ids": [
+        "stolen-supplier-session-0",
+        "stolen-supplier-session-1",
+        "stolen-supplier-session-2",
+        "stolen-supplier-session-3"
+      ],
+      "explanation": "A login outside the configured country baseline without MFA was followed by a permission change and bulk reads in the same tenant and service.",
+      "id": "7b4bd63a5ceeff161a2288ca",
+      "principal": "stolen-supplier-session",
+      "rule": "identity_privilege_bulk_read",
+      "service": "customer-vault",
+      "severity": "high",
+      "tenant": "lu-fintech-lab",
+      "time": "2026-11-10T10:00:40Z"
+    },
+    {
+      "bytes": 1300000,
+      "evidence_ids": [
+        "second-supplier-session-0",
+        "second-supplier-session-1",
+        "second-supplier-session-2",
+        "second-supplier-session-3"
+      ],
+      "explanation": "A login outside the configured country baseline without MFA was followed by a permission change and bulk reads in the same tenant and service.",
+      "id": "f7c426ac0c0a7fdb0668c3ad",
+      "principal": "second-supplier-session",
+      "rule": "identity_privilege_bulk_read",
+      "service": "customer-vault",
+      "severity": "high",
+      "tenant": "lu-fintech-lab",
+      "time": "2026-11-10T10:02:40Z"
+    },
+    {
+      "bytes": 0,
+      "evidence_ids": [
+        "audit-disable-0"
+      ],
+      "explanation": "Audit logging was disabled.",
+      "id": "745c581ca89bc9b8a0881b0c",
+      "principal": "audit-disable",
+      "rule": "audit_logging_disabled",
+      "service": "customer-vault",
+      "severity": "high",
+      "tenant": "lu-fintech-lab",
+      "time": "2026-11-10T10:04:10Z"
+    },
+    {
+      "bytes": 1300000,
+      "evidence_ids": [
+        "authorized-remote-change-0",
+        "authorized-remote-change-1",
+        "authorized-remote-change-2",
+        "authorized-remote-change-3"
+      ],
+      "explanation": "A login outside the configured country baseline without MFA was followed by a permission change and bulk reads in the same tenant and service.",
+      "id": "6a204c7b104b818a8c1be548",
+      "principal": "authorized-remote-change",
+      "rule": "identity_privilege_bulk_read",
+      "service": "customer-vault",
+      "severity": "high",
+      "tenant": "lu-fintech-lab",
+      "time": "2026-11-10T10:10:40Z"
+    }
+  ],
+  "dataset": "hand-labeled synthetic cases; not production performance claims",
+  "evaluation": {
+    "correlated": {
+      "detection_delays_seconds": {
+        "audit-disable": 10.0,
+        "second-supplier-session": 40.0,
+        "stolen-supplier-session": 40.0
+      },
+      "false_alarm_cases": [
+        "authorized-remote-change"
+      ],
+      "false_negatives": 2,
+      "false_positive_rate": 0.14285714285714285,
+      "false_positives": 1,
+      "missed_cases": [
+        "late-audit-event",
+        "missing-permission-log"
+      ],
+      "precision": 0.75,
+      "recall": 0.6,
+      "true_negatives": 6,
+      "true_positives": 3,
+      "unit": "labeled case"
+    },
+    "volume": {
+      "detection_delays_seconds": {
+        "audit-disable": 10.0,
+        "missing-permission-log": 40.0,
+        "second-supplier-session": 40.0,
+        "stolen-supplier-session": 40.0
+      },
+      "false_alarm_cases": [
+        "approved-access-review",
+        "authorized-remote-change",
+        "local-partner",
+        "nightly-backup",
+        "remote-admin-with-mfa"
+      ],
+      "false_negatives": 1,
+      "false_positive_rate": 0.7142857142857143,
+      "false_positives": 5,
+      "missed_cases": [
+        "late-audit-event"
+      ],
+      "precision": 0.4444444444444444,
+      "recall": 0.8,
+      "true_negatives": 2,
+      "true_positives": 4,
+      "unit": "labeled case"
+    }
+  },
+  "ingestion": {
+    "accepted": 28,
+    "duplicates": 1,
+    "quarantined": 1
+  },
+  "quarantine": [
+    {
+      "event_id": "late-audit-event-0",
+      "reason": "older than tenant watermark minus allowed lateness",
+      "tenant": "lu-fintech-lab"
+    }
+  ],
+  "source_visibility": [
+    {
+      "age_seconds": 300.0,
+      "source": "idp",
+      "status": "silent",
+      "tenant": "lu-fintech-lab"
+    },
+    {
+      "age_seconds": 120.0,
+      "source": "cloud",
+      "status": "current",
+      "tenant": "lu-fintech-lab"
+    },
+    {
+      "age_seconds": null,
+      "source": "storage-heartbeats",
+      "status": "missing",
+      "tenant": "lu-fintech-lab"
+    }
+  ]
+}

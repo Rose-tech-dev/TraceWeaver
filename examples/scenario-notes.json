@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "stolen-supplier-session",
+    "explanation": "Unauthorized supplier session changes access and reads records. No real credentials are used.",
+    "malicious": true
+  },
+  {
+    "case_id": "second-supplier-session",
+    "explanation": "Independent repeat of the correlated sequence.",
+    "malicious": true
+  },
+  {
+    "case_id": "audit-disable",
+    "explanation": "Confirmed synthetic audit shutdown requires its own alert.",
+    "malicious": true
+  },
+  {
+    "case_id": "missing-permission-log",
+    "explanation": "An intentionally missing permission event exposes the correlation rule's visibility limit.",
+    "malicious": true
+  },
+  {
+    "case_id": "nightly-backup",
+    "explanation": "Authorized bulk backup has no suspicious identity sequence.",
+    "malicious": false
+  },
+  {
+    "case_id": "authorized-remote-change",
+    "explanation": "Legitimate remote maintenance is deliberately indistinguishable without approved-change context; expect a false alarm.",
+    "malicious": false
+  },
+  {
+    "case_id": "remote-admin-with-mfa",
+    "explanation": "Authorized remote administrator uses MFA.",
+    "malicious": false
+  },
+  {
+    "case_id": "ordinary-worker",
+    "explanation": "Normal low-volume customer lookup.",
+    "malicious": false
+  },
+  {
+    "case_id": "approved-access-review",
+    "explanation": "Authorized entitlement review without an anomalous login.",
+    "malicious": false
+  },
+  {
+    "case_id": "local-partner",
+    "explanation": "Country-baseline logic suppresses this authorized case; a compromised local identity would also be a blind spot.",
+    "malicious": false
+  },
+  {
+    "case_id": "idle-reconciler",
+    "explanation": "Healthy source with no qualifying security sequence.",
+    "malicious": false
+  },
+  {
+    "case_id": "late-audit-event",
+    "explanation": "Delivered last, outside the configured lateness budget; retained in quarantine and counted as missed.",
+    "malicious": true
+  }
+]

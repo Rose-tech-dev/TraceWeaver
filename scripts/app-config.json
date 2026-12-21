@@ -1,0 +1,6 @@
+{
+  "name": "TraceWeaver",
+  "port": 8412,
+  "runtime": "python",
+  "module": "traceweaver.web"
+}

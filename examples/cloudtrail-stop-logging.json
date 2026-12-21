@@ -1,0 +1,1 @@
+{"eventID": "synthetic-cloudtrail-001", "eventName": "StopLogging", "eventTime": "2026-11-10T10:00:00Z", "recipientAccountId": "000000000001", "userIdentity": {"arn": "arn:aws:iam::000000000001:role/SyntheticLabRole"}}

@@ -1,0 +1,70 @@
+{
+  "verified": "2026-12-03",
+  "project": "TraceWeaver",
+  "checks": [
+    {
+      "label": "format JavaScript",
+      "exitCode": 0
+    },
+    {
+      "label": "Python tests",
+      "exitCode": 0
+    },
+    {
+      "label": "JavaScript tests",
+      "exitCode": 0
+    },
+    {
+      "label": "production web build",
+      "exitCode": 0
+    }
+  ],
+  "http": {
+    "project": "TraceWeaver",
+    "startup": true,
+    "builtJavaScript": true,
+    "privateFilesBlocked": true,
+    "dnsRebindingBlocked": true,
+    "crossOriginWritesBlocked": true,
+    "missingWorkspaceHeaderBlocked": true,
+    "workspaceAvailable": true
+  },
+  "mobile": {
+    "nav": [
+      {
+        "left": 16,
+        "right": 94.828125,
+        "text": "Investigations",
+        "top": -27
+      },
+      {
+        "left": 109.75,
+        "right": 158.546875,
+        "text": "Events",
+        "top": -27
+      },
+      {
+        "left": 173.46875,
+        "right": 272.984375,
+        "text": "Detection tuning",
+        "top": -27
+      },
+      {
+        "left": 287.90625,
+        "right": 359,
+        "text": "Quarantine1",
+        "top": -27
+      }
+    ],
+    "project": "TraceWeaver mobile",
+    "scrollWidth": 375,
+    "viewport": [
+      390,
+      844
+    ]
+  },
+  "browserConsoleErrors": 0,
+  "browserConsoleWarnings": 0,
+  "remoteCIRun": false,
+  "productionDeployment": false
+}

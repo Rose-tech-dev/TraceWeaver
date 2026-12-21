@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "stolen-supplier-session",
+    "end": "2026-11-10T10:01:59Z",
+    "malicious": true,
+    "principal": "stolen-supplier-session",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:00:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "second-supplier-session",
+    "end": "2026-11-10T10:03:59Z",
+    "malicious": true,
+    "principal": "second-supplier-session",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:02:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "audit-disable",
+    "end": "2026-11-10T10:05:59Z",
+    "malicious": true,
+    "principal": "audit-disable",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:04:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "missing-permission-log",
+    "end": "2026-11-10T10:07:59Z",
+    "malicious": true,
+    "principal": "missing-permission-log",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:06:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "nightly-backup",
+    "end": "2026-11-10T10:09:59Z",
+    "malicious": false,
+    "principal": "nightly-backup",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:08:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "authorized-remote-change",
+    "end": "2026-11-10T10:11:59Z",
+    "malicious": false,
+    "principal": "authorized-remote-change",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:10:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "remote-admin-with-mfa",
+    "end": "2026-11-10T10:13:59Z",
+    "malicious": false,
+    "principal": "remote-admin-with-mfa",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:12:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "ordinary-worker",
+    "end": "2026-11-10T10:15:59Z",
+    "malicious": false,
+    "principal": "ordinary-worker",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:14:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "approved-access-review",
+    "end": "2026-11-10T10:17:59Z",
+    "malicious": false,
+    "principal": "approved-access-review",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:16:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "local-partner",
+    "end": "2026-11-10T10:19:59Z",
+    "malicious": false,
+    "principal": "local-partner",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:18:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "idle-reconciler",
+    "end": "2026-11-10T10:21:59Z",
+    "malicious": false,
+    "principal": "idle-reconciler",
+    "service": "customer-vault",
+    "start": "2026-11-10T10:20:00Z",
+    "tenant": "lu-fintech-lab"
+  },
+  {
+    "case_id": "late-audit-event",
+    "end": "2026-11-10T09:01:00Z",
+    "malicious": true,
+    "principal": "late-audit-event",
+    "service": "customer-vault",
+    "start": "2026-11-10T09:00:00Z",
+    "tenant": "lu-fintech-lab"
+  }
+]

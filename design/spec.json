@@ -1,0 +1,34 @@
+{
+  "project": "TraceWeaver",
+  "concept": "design/concept.png",
+  "native_size": [
+    1536,
+    1024
+  ],
+  "palette": [
+    "#111714",
+    "#18201C",
+    "#F0F2EC",
+    "#B3E68F",
+    "#EC877C"
+  ],
+  "implementation": "React JavaScript, Vite, GSAP, code-native SVG/data tables",
+  "reference_urls": [
+    "https://gsap.com/showcase/",
+    "https://launch.joinautopilot.com/",
+    "https://www.butter.video/"
+  ],
+  "constraints": [
+    "Independent operational application; no cross-project portal or portfolio layout",
+    "Every displayed metric comes from a backend response",
+    "Use current source dates and identifiers, not invented concept data",
+    "Respect reduced motion and keyboard focus",
+    "Desktop composition follows concept; narrow layouts stack panels"
+  ],
+  "intentional_deviations": [
+    "Correct diagram edges and include all nodes from actual input",
+    "Use actual log attributes and timestamps instead of invented image labels",
+    "Use actual hashes, file counts, and assessment times",
+    "Add forms and dialogs necessary for local imports, operator authentication and data editing"
+  ]
+}
