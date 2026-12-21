@@ -3,7 +3,7 @@ name = "traceweaver"
 version = "1.0.0"
 description = "Explainable event-time detection replay with durable evidence and independent evaluation"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["psycopg[binary]==3.2.3"]
 
 [tool.ruff]
 line-length = 100
